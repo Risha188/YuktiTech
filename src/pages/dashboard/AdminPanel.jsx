@@ -6,11 +6,11 @@ import {
     FaEnvelope
 } from 'react-icons/fa'
 import {UserAuth} from '../../context/AuthContext.jsx'
-import {UseContext} from '../../context/CourseContext.jsx';
+import {useCourse} from '../../context/CourseContext.jsx';
 
 const AdminPanel = () => {
     const {users,currentUser} = UserAuth();
-    const {courses} = UseContext();
+    const {courses} = useCourse();
     return (
         <section className='min-h-screen bg-slate-900 text-white'>
             <div className='mx-auto max-w-7xl px-6 py-8 space-y-8'>
@@ -37,13 +37,13 @@ const AdminPanel = () => {
                     />
                     <StatCard
                         title="Admins"
-                        value={users?.filter((u)=> u.role === 'admin').length || 1}
+                        value={users?.filter((u) => u.role === 'admin').length || 1}
                         icon={<FaUserShield />}
                         color="from-emerald-500 to-green-500"
                     />
                     <StatCard
                         title="Students"
-                        value={users?.filter((u)=> u.role !== 'admin').length || 0}
+                        value={users?.filter((u) => u.role !== 'admin').length || 0}
                         icon={<FaGraduationCap />}
                         color="from-pink-500 to-rose-500"
                     />
@@ -75,8 +75,8 @@ const AdminPanel = () => {
 
                                     <span
                                         className={`rounded-full px-3 py-1 text-xs font-semibold ${user.role === 'admin' ?
-                                                'bg-red-500/20 text-red-400' :
-                                                'bg-green-500/20 text-green-400'
+                                            'bg-red-500/20 text-red-400' :
+                                            'bg-green-500/20 text-green-400'
                                             }`}
                                     >
                                         {user.role || "student"}
@@ -99,7 +99,7 @@ const AdminPanel = () => {
                                     <p className='mt-2 text-sm text-slate-400'>{course.description}</p>
                                     <div className='mt-4 flex justify-between text-sm text-slate-500'>
                                         <span>Instructor: {course.instructor || 'Unknown'}</span>
-                                        <span>₹{course.price || 'Free'}</span>
+                                        <span>{course.price || 'Free'}</span>
                                     </div>
                                 </div>
                             ))}

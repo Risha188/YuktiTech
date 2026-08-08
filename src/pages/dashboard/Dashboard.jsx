@@ -37,7 +37,7 @@ const Dashboard = () => {
                             <FaUserCircle />
                         </div>
                         <h2 className='text-2xl font-bold'>{currentUser?.name}</h2>
-                        <p className='text-slate-300'>Student</p>
+                        <p className='text-slate-300'>{currentUser?.role}</p>
                     </div>
 
                     <div className='mt-10 space-y-5'>
@@ -51,7 +51,7 @@ const Dashboard = () => {
                         </div>
                     </div>
                 </div>
-                
+
                 {/* Stats */}
                 <div className='lg:col-span-2 grid sm:grid-cols-2 gap-6'>
                     <div className='bg-slate-900 border border-slate-700 rounded-3xl p-6 hover:border-cyan-600'>
@@ -92,7 +92,7 @@ const Dashboard = () => {
                     </div>
                     <div>
                         <p className='text-slate-400'>Role</p>
-                        <h3 className='text-xl font-bold'>Student</h3>
+                        <h3 className='text-xl font-bold'>{currentUser.role}</h3>
                     </div>
                     <div>
                         <p className='text-slate-400'>Account Status</p>
@@ -100,26 +100,25 @@ const Dashboard = () => {
                     </div>
                 </div>
             </div>
-            
+
             {/* Courses */}
             <div className='mt-12 bg-slate-900 border border-slate-700 p-8 rounded-3xl'>
                 <h2 className='text-3xl font-bold mb-6'>My Courses</h2>
-                {currentUser?.enrolledCourses?.length > 0? (
+                {currentUser?.enrolledCourses?.length > 0 ? (
                     <div className='space-y-4'>
-                        {currentUser.enrolledCourses.map((course)=> (
+                        {currentUser.enrolledCourses.map((course) => (
                             <div
-                            key={course.id}
-                            className='bg-slate-800 rounded-xl p-5 flex justify-between items-center'
+                                key={course.id}
+                                className='bg-slate-800 rounded-xl p-5 flex justify-between items-center'
                             >
                                 <div>
                                     <h3 className='text-lg font-semibold'>{course.title}</h3>
                                     <p className='text-slate-400'>{course.progress} % completed</p>
                                 </div>
-                                <button className='bg-cyan-500 px-5 py-2 rounded-lg hover:bg-cyan-600'>Continue</button>
                             </div>
                         ))}
                     </div>
-                ):(
+                ) : (
                     <p className='text-slate-400'>You havn't enrolled in any courses yet.</p>
                 )}
             </div>
@@ -128,53 +127,3 @@ const Dashboard = () => {
 }
 
 export default Dashboard;
-
-
-//     return (
-//         <div className="min-h-screen max-w-9xl w-full bg-slate-950 text-white p-6 lg:p-10">
-//             {/* Courses */}
-
-//             <div className="mt-12 bg-slate-900 rounded-3xl border border-slate-700 p-8">
-
-//                 <h2 className="text-3xl font-bold mb-6">
-//                     My Courses
-//                 </h2>
-
-//                 {currentUser?.enrolledCourses?.length > 0 ? (
-//                     <div className="space-y-4">
-
-//                         {currentUser.enrolledCourses.map((course) => (
-//                             <div
-//                                 key={course.id}
-//                                 className="bg-slate-800 rounded-xl p-5 flex justify-between items-center"
-//                             >
-//                                 <div>
-//                                     <h3 className="font-semibold text-lg">
-//                                         {course.title}
-//                                     </h3>
-
-//                                     <p className="text-slate-400">
-//                                         {course.progress}% Completed
-//                                     </p>
-//                                 </div>
-
-//                                 <button className="bg-cyan-500 px-5 py-2 rounded-lg hover:bg-cyan-600">
-//                                     Continue
-//                                 </button>
-//                             </div>
-//                         ))}
-
-//                     </div>
-//                 ) : (
-//                     <p className="text-slate-400">
-//                         You haven't enrolled in any courses yet.
-//                     </p>
-//                 )}
-
-//             </div>
-
-//         </div>
-//     );
-// };
-
-// export default Dashboard;

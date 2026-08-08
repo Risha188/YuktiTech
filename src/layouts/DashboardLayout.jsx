@@ -27,7 +27,7 @@ const DashboardLayout = () => {
         )}
 
         {/* Main Content */}
-        <main className={`flex-1 overflow-x-hidden transition-all duration-300 ${isAuthenticated ? '' : 'w-full'}`}>
+        <main className={`flex-1 overflow-x-hidden transition-all duration-300 pt-16 lg:pt-0 ${isAuthenticated ? '' : 'w-full'}`}>
           <Outlet />
         </main>
       </div>

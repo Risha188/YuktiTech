@@ -15,11 +15,11 @@ import DashboardLayout from '../layouts/DashboardLayout.jsx'
 import Dashboard from '../pages/dashboard/Dashboard.jsx'
 import Profile from '../pages/dashboard/Profile.jsx'
 import Settings from '../pages/dashboard/Settings.jsx'
-import MyCourses from '../pages/dashboard/MyCourses.jsx'
 import RoleBasedRoute from './RoleBasedRoute.jsx'
 import AdminPanel from '../pages/dashboard/AdminPanel.jsx'
 import NotFound from '../pages/public/NotFound.jsx'
 import Contact from '../pages/public/Contact.jsx'
+import ApplyCourse from '../pages/public/ApplyCourse.jsx'
 
 
 const router = createBrowserRouter(
@@ -34,6 +34,7 @@ const router = createBrowserRouter(
                 <Route path='courses/:id' element={<CourseDetails />} />
                 <Route path='login' element={<Login />} />
                 <Route path='register' element={<Register />} />
+                <Route path='/courses/:id/apply' element={<ApplyCourse />} />
             </Route>
 
             {/* {Private} */}
@@ -42,12 +43,13 @@ const router = createBrowserRouter(
                     <Route index element={<Dashboard />} />
                     <Route path='profile' element={<Profile />} />
                     <Route path='settings' element={<Settings />} />
-                    <Route path='my-courses' element={<MyCourses />} />
                 </Route>
 
                 {/* Admin */}
-                <Route path='/' element={<RoleBasedRoute />}>
-                    <Route path='admin' element={<AdminPanel />} />
+                <Route element={<RoleBasedRoute />}>
+                    <Route path='/dashboard' element={<DashboardLayout />}>
+                        <Route path='admin' element={<AdminPanel />} />
+                    </Route>
                 </Route>
             </Route>
 

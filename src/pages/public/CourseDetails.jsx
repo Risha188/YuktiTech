@@ -1,17 +1,27 @@
-import {NavLink,useParams} from "react-router-dom";
+import {NavLink,useParams,useNavigate} from "react-router-dom";
 import {
   FaUser,
   FaClock,
   FaSignal,
   FaCheckCircle
 } from 'react-icons/fa'
-import {UseContext} from "../../context/CourseContext.jsx";
+import {useCourse} from "../../context/CourseContext.jsx";
+import {useState} from "react";
+import {UserAuth} from "../../context/AuthContext.jsx";
 
 
 const CourseDetails = () => {
+  const {users,isAuthenticated} = UserAuth();
+  const [showForm,setShowForm] = useState(false);
   const {id} = useParams();
-  const {courses} = UseContext();
+  const {courses} = useCourse();
+  const navigate = useNavigate();
   const course = courses.find((course) => course.id === Number(id));
+
+  const handleEnroll = () => {
+    setShowForm(true);
+    navigate(`/courses/${course.id}/apply`)
+  };
 
   if(!course) {
     return (
@@ -81,7 +91,7 @@ const CourseDetails = () => {
                     <span className="text-slate-900 font-medium">Included</span>
                   </div>
                 </div>
-                <button className="bg-blue-600 text-white font-bold w-full mt-8 py-3 rounded-lg hover:bg-blue-800 cursor-pointer">Enroll Now</button>
+                <button onClick={handleEnroll} className="bg-blue-600 text-white font-bold w-full mt-8 py-3 rounded-lg hover:bg-blue-800 cursor-pointer">Enroll Now</button>
                 <NavLink to="/courses" className="mt-5 inline-block rounded-lg w-full bg-blue-600 px-6 py-3 font-medium text-white text-center hover:bg-blue-800">Browse More Courses</NavLink>
               </div>
             </div>
@@ -108,14 +118,14 @@ const CourseDetails = () => {
 
                 <div className="flex flex-wrap gap-4">
                   {[
-                    "Industru Standard Development WorkFlow",
+                    "Industrial Standard Development WorkFlow",
                     "API Integration",
                     "Git & Github"
                   ].map((item) => {
                     return (
                       <span
-                      key={item}
-                      className="rounded-full px-4 py-2 border border-blue-200 bg-blue-50 text-sm text-blue-900 font-medium mt-3"
+                        key={item}
+                        className="rounded-full px-4 py-2 border border-blue-200 bg-blue-50 text-sm text-blue-900 font-medium mt-3"
                       >
                         {item}
                       </span>

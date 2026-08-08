@@ -1,68 +1,130 @@
-import {NavLink} from 'react-router-dom'
-import {UseContext} from '../../context/CourseContext.jsx';
-import CourseCard from '../../components/courses/CourseCard.jsx';
+import {NavLink} from "react-router-dom";
+import {useCourse} from "../../context/CourseContext.jsx";
+import CourseCard from "../../components/courses/CourseCard.jsx";
+import {useSearchParams} from "react-router-dom";
+import {useEffect} from "react";
 
 const Courses = () => {
-  const {courses} = UseContext();
+  const {courses,filteredCourses,search,setSearch} = useCourse();
+  const [searchParams] = useSearchParams();
+  
+  useEffect(() => {
+    const id = searchParams.get("id");
 
+    if(id) {
+      const element = document.getElementById(`course-${id}`);
+
+      if(element) {
+        element.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+      }
+    }
+  },[searchParams,filteredCourses]);
   return (
-    <>
+    <div className="min-h-screen bg-linear-to-r from-slate-950 via-slate-950 to-black text-white">
       {/* Hero Section */}
-      <section className='relative min-h-screen w-full overflow-hidden bg-linear-to-r from-slate-950 via-slate-950 to-black text-white'>
-        <div className='relative mx-8 my-10 bg-linear-to-r from-blue-700 via-indigo-700 to-purple-700 rounded-xl py-24 px-6 text-white'>
-          <div className='container mx-auto px-6 text-center'>
-            <span className='rounded-full bg-white/30 px-4 py-2 text-md'>🪄 Explore Courses</span>
+      <section className="px-4 pt-24 pb-16 sm:px-6 lg:px-10">
+        <div className="mx-auto max-w-7xl rounded-3xl bg-linear-to-r from-blue-700 via-indigo-700 to-purple-700 px-6 py-14 sm:px-10 sm:py-20">
+          <div className="text-center">
+            <span className="rounded-full bg-white/20 px-4 py-2 text-sm sm:text-base">
+              🪄 Explore Courses
+            </span>
+
+            <h1 className="mt-6 text-3xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
+              Learn Industry Ready Skills
+            </h1>
+
+            <p className="mx-auto mt-6 max-w-3xl text-base text-blue-100 sm:text-lg">
+              Master modern web development with practical projects,
+              mentorship and real-world implementation.
+            </p>
           </div>
-          <h1 className='mt-6 text-5xl text-center font-extrabold md:text-4xl'>Learn Industry Ready Skills.</h1>
-          <p className='mx-auto mt-6 max-w-3xl text-center text-lg text-blue-300'>Master modern web development with practical projects, mentorship and real-world implementation.</p>
         </div>
-
-        <section className='relative container mx-auto px-6 py-16'>
-          <div className='grid gap-6 md:grid-cols-3'>
-            <div className='rounded-2xl bg-white/10 border border-blue-500/20 p-8 text-center shadow-lg'>
-              <h2 className='text-5xl font-bold text-blue-600'>{courses.length}</h2>
-              <p className='mt-2 text-slate-400'>Available Courses</p>
-            </div>
-            <div className='rounded-2xl bg-white/10 border border-blue-500/20 p-8 text-center shadow-lg'>
-              <h2 className='text-5xl font-bold text-blue-600'>500+</h2>
-              <p className='mt-2 text-slate-400'>Students</p>
-            </div>
-            <div className='rounded-2xl bg-white/10 border border-blue-500/20 p-8 text-center shadow-lg'>
-              <h2 className='text-5xl font-bold text-blue-600'>90%</h2>
-              <p className='mt-2 text-slate-400'>Success Rate</p>
-            </div>
-          </div>
-        </section>
-
-        {/* course grid  */}
-        <section className='mx-auto my-16 container px-6 py-10'>
-          <div className='mb-12 text-center'>
-            <h2 className='text-5xl font-bold'>Our Courses</h2>
-            <p className='mt-4 text-slate-300'>Learn from Beginner to advance with guided mentorship and project-based learning.</p>
-          </div>
-
-          <div className='grid gap-20 mx-10 md:grid-cols-2 lg:grid-cols-3'>
-            {courses.map((course) => (
-              <CourseCard key={course.id} course={course} />
-            ))}
-          </div>
-        </section>
-
-        {/* CTA  */}
-        <section className='bg-slate-900 py-24 px-6 text-white mx-10 my-24 rounded-xl'>
-          <div className='container mx-auto px-6 text-center'>
-            <h2 className='text-5xl font-bold'>Ready to Start Learning?</h2>
-            <p className='mx-auto mt-6 max-w-2xl text-slate-300'>Join our MERN Stack batch and start building production-ready applications.</p>
-            <NavLink
-              to="/register"
-              className="mt-8 inline-block rounded-lg bg-blue-600 px-8 py-4 font-semibold"
-            >
-              Join Next Batch
-            </NavLink>
-          </div>
-        </section>
       </section>
-    </>
+
+      {/* Stats */}
+      <section className="px-4 sm:px-6 lg:px-10">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="rounded-2xl border border-blue-500/20 bg-white/10 p-8 text-center shadow-lg">
+            <h2 className="text-4xl font-bold text-blue-500 sm:text-5xl">
+              {courses.length}
+            </h2>
+            <p className="mt-2 text-slate-300">Available Courses</p>
+          </div>
+
+          <div className="rounded-2xl border border-blue-500/20 bg-white/10 p-8 text-center shadow-lg">
+            <h2 className="text-4xl font-bold text-blue-500 sm:text-5xl">
+              500+
+            </h2>
+            <p className="mt-2 text-slate-300">Students</p>
+          </div>
+
+          <div className="rounded-2xl border border-blue-500/20 bg-white/10 p-8 text-center shadow-lg">
+            <h2 className="text-4xl font-bold text-blue-500 sm:text-5xl">
+              90%
+            </h2>
+            <p className="mt-2 text-slate-300">Success Rate</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Courses */}
+      <section className="px-4 py-10 sm:px-6 lg:px-10">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-14 text-center">
+            <h2 className="text-3xl font-bold sm:text-5xl">
+              Our Courses
+            </h2>
+
+            <p className="mx-auto mt-4 max-w-2xl text-slate-300">
+              Learn from beginner to advanced with guided mentorship and
+              project-based learning.
+            </p>
+          </div>
+
+          <div className="grid gap-8 sm:grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
+            {filteredCourses.length > 0 ? (
+              filteredCourses.map((course) => (
+                <div
+                  key={course.id}
+                  id={`course-${course.id}`}
+                >
+                  <CourseCard course={course} />
+                </div>
+              ))
+            ) : (
+              <div className="col-span-full py-16 text-center">
+                <h2 className="text-2xl font-bold text-slate-700">No courses found</h2>
+                <p className="mt-2 text-slate-500">Try searching with another keyword</p>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="px-4 pb-20 sm:px-6 lg:px-10">
+        <div className="mx-auto max-w-7xl rounded-3xl bg-slate-900 px-6 py-14 text-center sm:px-10 sm:py-20">
+          <h2 className="text-3xl font-bold sm:text-5xl">
+            Ready to Start Learning?
+          </h2>
+
+          <p className="mx-auto mt-6 max-w-2xl text-slate-300">
+            Join our MERN Stack batch and start building production-ready
+            applications.
+          </p>
+
+          <NavLink
+            to="/register"
+            className="mt-8 inline-block rounded-xl bg-blue-600 px-8 py-4 font-semibold transition hover:bg-blue-700"
+          >
+            Join Next Batch
+          </NavLink>
+        </div>
+      </section>
+    </div>
   );
 };
 

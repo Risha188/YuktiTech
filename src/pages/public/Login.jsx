@@ -23,11 +23,16 @@ const Login = () => {
     e.preventDefault();
     if(!formData.email || !formData.password) {
       alert("Please enter the feilds");
+      return;
     }
 
-    const success = login(formData.email,formData.password);
-    if(success) {
-      navigate("/dashboard");
+    const user = login(formData.email,formData.password);
+    if(user) {
+      if(user.role === 'admin') {
+        navigate("/dashboard/admin",{replace: true});
+      } else {
+        navigate("/dashboard",{replace: true});
+      }
     } else {
       alert("Invalid login Credential");
     }
@@ -99,7 +104,7 @@ const Login = () => {
             </div>
             <button
               type='submit'
-              className='w-full bg-linear-to-r from-blue-300 to-indigo-500 py-3 rounded-xl text-slate-700 text-lg font-semibold hover:scale[1.02] hover:shadow-xl transition-all duration-300 cursor-pointer'
+              className='w-full bg-linear-to-r from-blue-300 to-indigo-500 py-3 rounded-xl text-slate-700 text-lg font-semibold hover:scale-[1.02] hover:shadow-xl transition-all duration-300 cursor-pointer'
             >Log In</button>
           </form>
 

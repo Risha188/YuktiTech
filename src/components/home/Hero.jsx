@@ -18,16 +18,16 @@ const Hero = () => {
 
           {/* left section  */}
           <div>
-            <span className='inline-flex items-center gap-2 rounded-full border border-indigo-500/40 bg-white/10 px-5 py-2 text-sm font-medium backdrop-blur-md'><span className='float'>🪄</span>MERN Stack Development Program</span>
+            <span className='inline-flex items-center gap-2 rounded-full border border-indigo-500/40 bg-white/10 px-5 py-2 text-sm font-medium backdrop-blur-md'><span className='float'>🪄</span>Online Courses Program</span>
 
             <h1 className='mt-8 text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight'>
-              Become a {" "}
-              <span className='text-cyan-500'>Full Stack</span>
+              Become {" "}
+              <span className='text-cyan-500'>successfull</span>
               <br />
-              Developer in
-              <span className='text-cyan-500'> 6 months.</span>
+              in
+              <span className='text-cyan-500'>Your Life.</span>
             </h1>
-            <p className='mt-8 text-lg leading-8 text-slate-300 max-w-xl '>Learn the complete MERN Stack from scratch with industry projects,
+            <p className='mt-8 text-lg leading-8 text-slate-300 max-w-xl '>Learn different types of technologies from scratch with industry projects,
               live classes, interview preparation, resume building, Git, GitHub,
               deployment, and placement assistance.</p>
 

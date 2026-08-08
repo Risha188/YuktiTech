@@ -3,39 +3,42 @@ import {FaCode,FaLaptopCode,FaUserGraduate,FaGoogle,FaGithub} from 'react-icons/
 import {useState} from 'react';
 import {UserAuth} from '../../context/AuthContext.jsx';
 
-const Login = () => {
+const Register = () => {
   const navigate = useNavigate();
-
+  const [errors,setErrors] = useState({});
   const {register} = UserAuth();
 
   const handleChange = (e) => {
+    const {name,value} = e.target;
     setFormData((prev) => ({
       ...prev,
-      [e.target.name]: e.target.value
+      [name]: value
+    }))
+
+    setErrors((prev) => ({
+      ...prev,
+      [name]: ""
     }))
   }
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    
-    if(!formData.name || !formData.email || !formData.password || !formData.confirmPassword) {
-      alert("Please fill all fields");
-      return;
-    }
 
-    if(formData.password !== formData.confirmPassword) {
-      alert("Password do not match!");
-      return;
-    }
+    if(!validateForm()) return;
 
-    register({
+    const result = register({
       name: formData.name,
       email: formData.email,
       password: formData.password,
       confirmPassword: formData.confirmPassword,
       role: formData.role
     })
-    navigate("/login");
+    if(result === "User already exists") {
+      alert(result);
+      return;
+    }
+    alert("Registration Successful");
+    navigate("/dashboard");
   }
 
   const [formData,setFormData] = useState({
@@ -45,6 +48,44 @@ const Login = () => {
     confirmPassword: "",
     role: "student"
   })
+
+  const validateForm = () => {
+    const newErrors = {};
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const password = formData.password.trim();
+    const confirmPassword = formData.confirmPassword.trim();
+
+    if(!name) {
+      newErrors.name = 'Username is required';
+    } else if(name.length < 3) {
+      newErrors.name = 'Username must be atleast 3 characters.'
+    } else if(name.length > 30) {
+      newErrors.name = "Username can't exceed 30 characters";
+    }
+
+    if(!email) {
+      newErrors.email = "Email is required.";
+    } else if(!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(email)) {
+      newErrors.email = "Enter a valid email address.";
+    }
+
+    if(!password) {
+      newErrors.password = "Password is required.";
+    } else if(password.length < 8) {
+      newErrors.password = "Password must be atleast 8 characters."
+    } else if(!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).+$/.test(password)) {
+      newErrors.password = "Password must contain uppercase, lowercase, number and special character."
+    }
+
+    if(!confirmPassword) {
+      newErrors.confirmPassword = "Confirm your password.";
+    } else if(password !== confirmPassword) {
+      newErrors.confirmPassword = "Passwords do not match."
+    }
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  }
 
   return (
     <div className='min-h-screen bg-linear-to-r from-indigo-950 via-slate-900 to-black flex items-center justify-center overflow-hidden px-4 py-10'>
@@ -102,9 +143,12 @@ const Login = () => {
               name="name"
               value={formData.name}
               onChange={handleChange}
-              required
               className='w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-300 outline-none text-slate-700 focus:ring-4 focus:ring-blue-300 focus:border-blue-400 transition-all placeholder:text-slate-700'
             />
+            {errors.name && (
+              <p className='text-red-200 font-semibold mt-1 text-sm'>{errors.name}</p>
+            )}
+
             <label className='text-slate-100 block font-medium mb-2'>Email address:</label>
             <input
               type="email"
@@ -112,9 +156,12 @@ const Login = () => {
               name='email'
               value={formData.email}
               onChange={handleChange}
-              required
               className='w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-300 outline-none text-slate-700 focus:ring-4 focus:ring-blue-300 focus:border-blue-400 transition-all placeholder:text-slate-700'
             />
+            {errors.email && (
+              <p className='text-red-200 font-semibold mt-1 text-sm'>{errors.email}</p>
+            )}
+
             <label className='text-slate-100 block font-medium mb-2'>Password:</label>
             <input
               type="password"
@@ -122,9 +169,12 @@ const Login = () => {
               name='password'
               value={formData.password}
               onChange={handleChange}
-              required
               className='w-full px-4 py-3 rounded-xl bg-slate-300 border border-slate-300 outline-none text-slate-700 focus:ring-4 focus:ring-blue-300 focus:border-blue-400 transition-all placeholder:text-slate-700'
             />
+            {errors.password && (
+              <p className='text-red-200 font-semibold mt-1 text-sm'>{errors.password}</p>
+            )}
+
             <label className='text-slate-100 block font-medium mb-2'>Confirm Password:</label>
             <input
               type="password"
@@ -132,13 +182,15 @@ const Login = () => {
               name='confirmPassword'
               value={formData.confirmPassword}
               onChange={handleChange}
-              required
               className='w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-300 outline-none text-slate-700 focus:ring-4 focus:ring-blue-300 focus:border-blue-400 transition-all placeholder:text-slate-700 mb-5'
             />
+            {errors.confirmPassword && (
+              <p className='text-red-200 font-semibold mt-1 text-sm'>{errors.confirmPassword}</p>
+            )}
 
             <button
               type='submit'
-              className='w-full bg-linear-to-r from-blue-300 to-indigo-500 py-3 rounded-xl text-slate-700 text-lg font-semibold hover:scale[1.02] hover:shadow-xl transition-all duration-300 cursor-pointer'
+              className='w-full bg-linear-to-r from-blue-300 to-indigo-500 py-3 rounded-xl text-slate-700 text-lg font-semibold hover:scale-[1.02] hover:shadow-xl transition-all duration-300 cursor-pointer'
             >Register</button>
 
             <div className='flex items-center justify-center'>
@@ -158,5 +210,5 @@ const Login = () => {
   );
 };
 
-export default Login;
+export default Register;
 

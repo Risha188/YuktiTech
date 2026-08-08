@@ -39,7 +39,7 @@ const Profile = () => {
                     </div>
                     <div className='text-center mt-6'>
                         <h3 className='text-3xl font-bold'>{currentUser?.name}</h3>
-                        <p className='text-slate-400 text-lg mt-2'>Student</p>
+                        <p className='text-slate-400 text-lg mt-2'>{currentUser.role}</p>
                     </div>
                     
                     <div className='grid md:grid-cols-2 gap-8 mt-16'>
@@ -55,7 +55,7 @@ const Profile = () => {
                                 <FaEnvelope className='text-cyan-400 text-xl' />
                                 <h3 className='text-xl font-bold'>Role</h3>
                             </div>
-                            <p className='text-slate-300 font-semibold'>Student</p>
+                            <p className='text-slate-300 font-semibold'>{currentUser.role}</p>
                         </div>
                         <div className='bg-slate-800 rounded-2xl p-6'>
                             <div className='flex items-center gap-4 mb-4'>
